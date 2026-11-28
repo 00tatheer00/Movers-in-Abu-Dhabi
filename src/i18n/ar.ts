@@ -4,6 +4,7 @@ const ar: Dict = {
   dir: "rtl",
   langName: "العربية",
   switchTo: "EN",
+  loader: ["نغلّف الكراتين…", "نحمّل الشاحنة…", "في الطريق!"],
   meta: {
     title: "رحّال للنقل — شركة نقل أثاث موثوقة في أبوظبي",
     description:

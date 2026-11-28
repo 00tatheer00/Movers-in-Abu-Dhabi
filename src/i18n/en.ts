@@ -2,6 +2,7 @@ const en = {
   dir: "ltr" as "ltr" | "rtl",
   langName: "English",
   switchTo: "عربي",
+  loader: ["Packing boxes…", "Loading the truck…", "On our way!"],
   meta: {
     title: "Rahal Movers — Trusted House & Villa Movers in Abu Dhabi",
     description:

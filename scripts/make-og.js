@@ -23,7 +23,7 @@ server.listen(4399, async () => {
   fs.mkdirSync("public/og", { recursive: true });
   for (const l of ["en", "ar"]) {
     await p.goto(`http://localhost:4399/${l}/og-card/`, { waitUntil: "networkidle" });
-    await p.addStyleTag({ content: 'header,nav[aria-label=Main],footer,a[target=_blank].fixed{display:none!important} main{padding:0!important}' });
+    await p.addStyleTag({ content: 'header,nav[aria-label=Main],footer,a[target=_blank].fixed,#site-loader{display:none!important} main{padding:0!important}' });
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(3500);
     await (await p.$("#og")).screenshot({ path: `public/og/og-${l}.jpg`, type: "jpeg", quality: 86 });
