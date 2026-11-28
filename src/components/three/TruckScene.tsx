@@ -18,7 +18,8 @@ const C = {
 
 function Wheel({ position }: { position: [number, number, number] }) {
   const ref = useRef<THREE.Group>(null);
-  useFrame((_, d) => { if (ref.current) ref.current.rotation.y -= d * 6; // spin around the axle so the wheel rolls forward (+x) });
+  // spin around the axle so the wheel rolls forward (+x)
+  useFrame((_, d) => { if (ref.current) ref.current.rotation.y -= d * 6; });
   return (
     <group position={position}>
       <group ref={ref} rotation={[Math.PI / 2, 0, 0]}>
