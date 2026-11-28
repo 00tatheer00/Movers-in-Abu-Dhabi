@@ -1,0 +1,9 @@
+{
+  "name": "Rahal Movers Abu Dhabi",
+  "short_name": "Rahal",
+  "start_url": "/en/",
+  "display": "standalone",
+  "background_color": "#faf7f2",
+  "theme_color": "#0f2557",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
