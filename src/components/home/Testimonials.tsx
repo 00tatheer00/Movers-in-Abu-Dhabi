@@ -1,28 +1,60 @@
 "use client";
-import { motion } from "framer-motion";
-import { Star } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowLeft, ArrowRight, Quote, Star } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useLocale } from "@/components/providers";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { stagger, item } from "@/components/ui/Reveal";
 
 export default function Testimonials() {
   const { t } = useLocale();
+  const items = t.testimonials.items;
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (paused) return;
+    const id = setInterval(() => setI((x) => (x + 1) % items.length), 6000);
+    return () => clearInterval(id);
+  }, [paused, items.length]);
+  const r = items[i];
+  const go = (d: number) => setI((x) => (x + d + items.length) % items.length);
+
   return (
-    <section className="py-16 lg:py-24">
-      <div className="container-x">
-        <SectionHeading eyebrow={t.testimonials.eyebrow} title={t.testimonials.title} />
-        <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true }} className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-4 lg:overflow-visible lg:px-0">
-          {t.testimonials.items.map((r) => (
-            <motion.figure key={r.name} variants={item} className="flex w-[85%] shrink-0 snap-start flex-col rounded-xl border border-line bg-surface p-6 lg:w-auto">
-              <div className="flex gap-0.5 text-[#f2a33a]">{Array.from({ length: 5 }).map((_, k) => <Star key={k} className="size-3.5 fill-current" />)}</div>
-              <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-ink">{r.text}</blockquote>
-              <figcaption className="mt-6 border-t border-line pt-4">
-                <span className="block text-sm font-semibold text-ink">{r.name}</span>
-                <span className="block text-[13px] text-muted">{r.area}</span>
+    <section className="bg-bg-soft py-20 lg:py-28" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+        <div className="flex flex-col">
+          <SectionHeading eyebrow={t.testimonials.eyebrow} title={t.testimonials.title} />
+          <div className="mt-8 flex items-center gap-3 lg:mt-auto">
+            <button onClick={() => go(-1)} aria-label="Previous" className="grid size-12 place-items-center rounded-full border border-line bg-surface text-ink transition-colors hover:bg-navy hover:text-white">
+              <ArrowLeft className="size-5 rtl:rotate-180" />
+            </button>
+            <button onClick={() => go(1)} aria-label="Next" className="grid size-12 place-items-center rounded-full bg-navy text-white transition-colors hover:bg-navy-2 dark:bg-white dark:text-navy">
+              <ArrowRight className="size-5 rtl:rotate-180" />
+            </button>
+            <div className="ms-3 flex gap-1.5">
+              {items.map((_, k) => (
+                <button key={k} onClick={() => setI(k)} aria-label={`${k + 1}`} className="h-1.5 overflow-hidden rounded-full bg-line transition-all" style={{ width: k === i ? 32 : 12 }}>
+                  {k === i && <motion.span key={`${i}-${paused}`} initial={{ width: 0 }} animate={{ width: paused ? "100%" : "100%" }} transition={{ duration: paused ? 0 : 6, ease: "linear" }} className="block h-full bg-brand" />}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className="relative min-h-[320px] overflow-hidden rounded-[32px] border border-line bg-surface p-8 sm:p-12">
+          <Quote className="absolute end-8 top-8 size-16 text-brand/20" />
+          <AnimatePresence mode="wait">
+            <motion.figure key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
+              <div className="flex gap-1 text-brand">{Array.from({ length: 5 }).map((_, k) => <Star key={k} className="size-4 fill-current" />)}</div>
+              <blockquote className="font-display mt-6 text-[22px] leading-[1.45] font-medium tracking-tight text-ink sm:text-[28px]">“{r.text}”</blockquote>
+              <figcaption className="mt-8 flex items-center gap-4">
+                <span className="font-display grid size-12 place-items-center rounded-full bg-navy text-lg font-semibold text-brand">{r.name[0]}</span>
+                <span>
+                  <span className="block font-semibold text-ink">{r.name}</span>
+                  <span className="block text-sm text-muted">{r.area}</span>
+                </span>
               </figcaption>
             </motion.figure>
-          ))}
-        </motion.div>
+          </AnimatePresence>
+        </div>
       </div>
     </section>
   );

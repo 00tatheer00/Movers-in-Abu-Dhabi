@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Inter, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Inter, Outfit, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "../globals.css";
 import { locales, isLocale, site, type Locale } from "@/config/site";
 import { getDict } from "@/i18n";
@@ -11,6 +11,7 @@ import Footer from "@/components/layout/Footer";
 import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit", display: "swap" });
 const arabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500", "600", "700"], variable: "--font-arabic", display: "swap" });
 
 export const generateStaticParams = () => locales.map((locale) => ({ locale }));
@@ -36,8 +37,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1320" },
+    { media: "(prefers-color-scheme: light)", color: "#0b1a33" },
+    { media: "(prefers-color-scheme: dark)", color: "#070f1f" },
   ],
 };
 
@@ -48,14 +49,14 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!isLocale(locale)) notFound();
   const t = getDict(locale);
   return (
-    <html lang={locale} dir={t.dir} className={`${inter.variable} ${arabic.variable}`} suppressHydrationWarning>
+    <html lang={locale} dir={t.dir} className={`${inter.variable} ${outfit.variable} ${arabic.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-dvh font-sans">
         <LocaleProvider locale={locale} t={t}>
           <Header />
-          <main className="pb-20 lg:pb-0">{children}</main>
+          <main className="pb-24 lg:pb-0">{children}</main>
           <Footer />
           <FloatingWhatsApp />
           <BottomNav />

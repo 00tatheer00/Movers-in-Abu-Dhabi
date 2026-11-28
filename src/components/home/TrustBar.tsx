@@ -1,27 +1,29 @@
 "use client";
+import { motion } from "framer-motion";
 import { BadgeCheck, Map, ShieldCheck, Users } from "lucide-react";
 import { useLocale } from "@/components/providers";
+import { stagger, item } from "@/components/ui/Reveal";
 
 const icons = [BadgeCheck, Users, ShieldCheck, Map];
 
 export default function TrustBar() {
   const { t } = useLocale();
   return (
-    <section className="border-b border-line bg-surface">
-      <div className="container-x py-6 lg:py-8"><ul className="grid grid-cols-2 gap-x-6 gap-y-6 lg:grid-cols-4 lg:divide-x lg:divide-line lg:rtl:divide-x-reverse">
+    <section className="pt-14 lg:pt-20">
+      <motion.ul variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true }} className="container-x grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
         {t.trust.map((x, i) => {
           const Icon = icons[i];
           return (
-            <li key={x.title} className={`flex items-start gap-3 ${i > 0 ? "lg:ps-6" : ""}`}>
-              <Icon className="mt-0.5 size-5 shrink-0 text-navy dark:text-white" strokeWidth={1.8} />
+            <motion.li key={x.title} variants={item} className="flex items-start gap-3.5">
+              <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line bg-surface text-[#b9741a] dark:text-brand"><Icon className="size-5" strokeWidth={1.8} /></span>
               <div>
-                <p className="text-sm font-semibold text-ink">{x.title}</p>
+                <p className="font-display text-[16px] font-semibold text-ink">{x.title}</p>
                 <p className="mt-0.5 text-[13px] leading-snug text-muted">{x.desc}</p>
               </div>
-            </li>
+            </motion.li>
           );
         })}
-      </ul></div>
+      </motion.ul>
     </section>
   );
 }

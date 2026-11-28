@@ -8,17 +8,17 @@ type Props = {
 };
 
 const styles = {
-  brand: "bg-brand text-white hover:bg-brand-hover",
-  dark: "bg-navy text-white hover:bg-navy-2",
+  brand: "bg-brand text-brand-ink hover:bg-brand-hover shadow-[0_10px_30px_-10px_rgba(242,169,59,0.6)]",
+  dark: "bg-navy text-white hover:bg-navy-2 dark:bg-white dark:text-navy",
   ghost: "border border-line bg-surface text-ink hover:border-ink/30",
-  light: "border border-white/25 text-white hover:bg-white/10",
+  light: "border border-white/20 bg-white/5 text-white backdrop-blur hover:bg-white/10",
   wa: "bg-[#1fa855] text-white hover:bg-[#178f47]",
 };
 
 export default function Button({ href, onClick, children, variant = "brand", size = "md", className, external, type = "button", disabled }: Props) {
   const cls = cn(
-    "inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors active:translate-y-px disabled:opacity-40",
-    size === "lg" ? "h-12 px-6 text-[15px]" : "h-10 px-4 text-sm",
+    "group/btn inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-300 active:scale-[0.97] disabled:opacity-40",
+    size === "lg" ? "h-[52px] px-7 text-[15px]" : "h-10 px-5 text-sm",
     styles[variant],
     className,
   );

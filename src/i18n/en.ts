@@ -44,6 +44,7 @@ const en = {
     { title: "UAE‑wide", desc: "Abu Dhabi, Dubai, Al Ain & more" },
   ],
   pricing: {
+    tabs: ["Homes", "Offices", "Small moves"],
     eyebrow: "Pricing guide",
     title: "Typical prices in Abu Dhabi",
     subtitle: "Indicative ranges for moves within the city, including crew, truck and standard wrapping. Your exact price is confirmed before we start.",

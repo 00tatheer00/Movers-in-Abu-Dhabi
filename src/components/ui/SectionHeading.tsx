@@ -1,12 +1,21 @@
-import Reveal from "./Reveal";
+"use client";
+import { motion } from "framer-motion";
 import { cn } from "@/lib/cn";
+
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function SectionHeading({ eyebrow, title, subtitle, center, light }: { eyebrow: string; title: string; subtitle?: string; center?: boolean; light?: boolean }) {
   return (
-    <Reveal className={cn("max-w-2xl", center && "mx-auto text-center")}>
-      <p className="eyebrow">{eyebrow}</p>
-      <h2 className={cn("mt-3 text-[28px] leading-[1.15] font-bold tracking-[-0.02em] text-balance sm:text-[38px]", light ? "text-white" : "text-ink")}>{title}</h2>
-      {subtitle && <p className={cn("mt-4 text-[15px] leading-relaxed sm:text-[17px]", light ? "text-white/70" : "text-muted")}>{subtitle}</p>}
-    </Reveal>
+    <div className={cn("max-w-2xl", center && "mx-auto text-center")}>
+      <motion.p initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease }} className={cn("eyebrow", light && "eyebrow-light")}>{eyebrow}</motion.p>
+      <motion.h2 initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.05, ease }} className={cn("font-display mt-4 text-[32px] leading-[1.08] font-semibold tracking-[-0.03em] text-balance sm:text-[46px]", light ? "text-white" : "text-ink")}>
+        {title}
+      </motion.h2>
+      {subtitle && (
+        <motion.p initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.12, ease }} className={cn("mt-5 text-[16px] leading-relaxed sm:text-[17px]", light ? "text-white/65" : "text-muted")}>
+          {subtitle}
+        </motion.p>
+      )}
+    </div>
   );
 }

@@ -10,7 +10,7 @@ export default function LangSwitch({ className = "" }: { className?: string }) {
   const other = locale === "en" ? "ar" : "en";
   const target = path.replace(/^\/(en|ar)(?=\/|$)/, `/${other}`) || `/${other}/`;
   return (
-    <Link href={target} hrefLang={other} className={`flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-semibold transition-colors ${className}`}>
+    <Link href={target} hrefLang={other} className={`flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold transition-colors ${className}`}>
       <Globe className="size-4" />
       {t.switchTo}
     </Link>

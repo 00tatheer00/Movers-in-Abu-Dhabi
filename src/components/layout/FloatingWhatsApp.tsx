@@ -25,7 +25,7 @@ export default function FloatingWhatsApp() {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.8, duration: 0.4 }}
-      className="fixed end-4 bottom-[84px] z-40 grid size-12 place-items-center rounded-full bg-[#1fa855] text-white shadow-[0_6px_20px_-6px_rgba(0,0,0,0.35)] transition-colors hover:bg-[#178f47] lg:end-6 lg:bottom-6 lg:size-14"
+      className="fixed end-4 bottom-[92px] z-40 grid size-12 place-items-center rounded-full bg-[#1fa855] text-white shadow-[0_6px_20px_-6px_rgba(0,0,0,0.35)] transition-colors hover:bg-[#178f47] lg:end-6 lg:bottom-6 lg:size-14"
     >
       <WhatsAppIcon className="size-6" />
     </motion.a>

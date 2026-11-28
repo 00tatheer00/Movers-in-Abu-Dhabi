@@ -26,7 +26,7 @@ function Option({ selected, onClick, children, className }: { selected: boolean;
       whileTap={{ scale: 0.98 }}
       onClick={onClick}
       className={cn(
-        "relative rounded-xl border bg-surface p-4 text-start transition-colors",
+        "relative rounded-[20px] border bg-surface p-4 text-start transition-all duration-300",
         selected ? "border-navy ring-1 ring-navy dark:border-white dark:ring-white" : "border-line hover:border-ink/25",
         className,
       )}
@@ -106,7 +106,7 @@ export default function QuoteWizard() {
 
   if (done)
     return (
-      <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} className="mx-auto max-w-lg rounded-xl border border-line bg-surface p-8 text-center">
+      <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} className="mx-auto max-w-lg rounded-[28px] border border-line bg-surface p-8 text-center shadow-lg">
         <span className="mx-auto grid size-16 place-items-center rounded-full bg-teal/12 text-teal"><Check className="size-8" strokeWidth={2.5} /></span>
         <h2 className="mt-6 text-2xl font-bold text-ink">{q.successTitle}</h2>
         <p className="mt-2 text-muted">{q.successText}</p>
@@ -124,7 +124,7 @@ export default function QuoteWizard() {
     <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1fr_340px]">
       <div>
         {/* progress */}
-        <div className="rounded-xl border border-line bg-surface p-4">
+        <div className="rounded-[22px] border border-line bg-surface p-5 shadow-soft">
           <div className="flex items-center justify-between text-sm">
             <span className="font-bold text-ink">{q.steps[step]}</span>
             <span className="font-semibold text-muted">{q.step} {step + 1} {q.of} {total}</span>
@@ -132,7 +132,7 @@ export default function QuoteWizard() {
           <div className="mt-3 flex gap-1.5">
             {q.steps.map((s, i) => (
               <button key={s} onClick={() => i < step && go(i)} className="h-1.5 flex-1 overflow-hidden rounded-full bg-bg-soft" aria-label={s}>
-                <motion.span className="block h-full rounded-full bg-navy dark:bg-white" initial={false} animate={{ width: i <= step ? "100%" : "0%" }} transition={{ duration: 0.4 }} />
+                <motion.span className="block h-full rounded-full bg-brand" initial={false} animate={{ width: i <= step ? "100%" : "0%" }} transition={{ duration: 0.4 }} />
               </button>
             ))}
           </div>
@@ -150,7 +150,7 @@ export default function QuoteWizard() {
             >
               {step === 0 && (
                 <>
-                  <h2 className="text-2xl font-bold text-ink">{q.typeQ}</h2>
+                  <h2 className="font-display text-[26px] font-semibold tracking-tight text-ink">{q.typeQ}</h2>
                   <div className="mt-5 grid grid-cols-2 gap-3">
                     {q.types.map((o) => {
                       const Icon = serviceIcons[o.id];
@@ -171,7 +171,7 @@ export default function QuoteWizard() {
 
               {step === 1 && (
                 <>
-                  <h2 className="text-2xl font-bold text-ink">{q.sizeQ}</h2>
+                  <h2 className="font-display text-[26px] font-semibold tracking-tight text-ink">{q.sizeQ}</h2>
                   <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
                     {sizes.map((o, i) => (
                       <Option key={o.id} selected={d.size === o.id} onClick={() => set("size", o.id)} className="p-5">
@@ -190,7 +190,7 @@ export default function QuoteWizard() {
 
               {step === 2 && (
                 <>
-                  <h2 className="text-2xl font-bold text-ink">{q.routeQ}</h2>
+                  <h2 className="font-display text-[26px] font-semibold tracking-tight text-ink">{q.routeQ}</h2>
                   <div className="relative mt-5 rounded-xl border border-line bg-surface p-1.5">
                     {(["from", "to"] as const).map((k, i) => (
                       <button key={k} onClick={() => setSheet(k)} className={cn("flex w-full items-center gap-3 rounded-lg p-3.5 text-start transition-colors hover:bg-bg-soft", i === 0 && "border-b border-line")}>
@@ -227,7 +227,7 @@ export default function QuoteWizard() {
 
               {step === 3 && (
                 <>
-                  <h2 className="text-2xl font-bold text-ink">{q.dateQ}</h2>
+                  <h2 className="font-display text-[26px] font-semibold tracking-tight text-ink">{q.dateQ}</h2>
                   <label className={cn("mt-5 flex items-center gap-3 rounded-xl border bg-surface p-4 transition-colors", d.flexible ? "opacity-50" : "border-line focus-within:border-brand")}>
                     <CalendarDays className="size-5 text-muted" />
                     <input type="date" min={today} value={d.date} disabled={d.flexible} onChange={(e) => set("date", e.target.value)} className="w-full bg-transparent text-[16px] font-semibold text-ink outline-none [color-scheme:light] dark:[color-scheme:dark]" />
@@ -256,7 +256,7 @@ export default function QuoteWizard() {
 
               {step === 4 && (
                 <>
-                  <h2 className="text-2xl font-bold text-ink">{q.extrasQ}</h2>
+                  <h2 className="font-display text-[26px] font-semibold tracking-tight text-ink">{q.extrasQ}</h2>
                   <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
                     {q.extras.map((e) => {
                       const on = d.extras.includes(e.id);
@@ -276,7 +276,7 @@ export default function QuoteWizard() {
 
               {step === 5 && (
                 <>
-                  <h2 className="text-2xl font-bold text-ink">{q.detailsQ}</h2>
+                  <h2 className="font-display text-[26px] font-semibold tracking-tight text-ink">{q.detailsQ}</h2>
                   <div className="mt-5 space-y-3">
                     {([["name", q.name, "text", "name"], ["phone", q.phone, "tel", "tel"]] as const).map(([k, label, type, ac]) => (
                       <label key={k} className="block">
@@ -306,10 +306,10 @@ export default function QuoteWizard() {
         </div>
 
         {/* actions — sticky above bottom nav on mobile */}
-        <div className="sticky bottom-[72px] z-30 mt-4 lg:static">
-          <div className="flex items-center gap-3 rounded-xl border border-line bg-surface p-2 shadow-soft lg:bg-transparent lg:p-0 lg:shadow-none lg:border-0">
+        <div className="sticky bottom-[92px] z-30 mt-4 lg:static">
+          <div className="flex items-center gap-3 rounded-[22px] border border-line bg-surface p-2 shadow-lg lg:bg-transparent lg:p-0 lg:shadow-none lg:border-0">
             {step > 0 && (
-              <motion.button whileTap={{ scale: 0.92 }} onClick={() => go(step - 1)} className="grid h-12 w-12 shrink-0 place-items-center rounded-lg border border-line bg-surface text-ink" aria-label={q.back}>
+              <motion.button whileTap={{ scale: 0.92 }} onClick={() => go(step - 1)} className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-line bg-surface text-ink" aria-label={q.back}>
                 <ArrowLeft className="size-5 rtl:rotate-180" />
               </motion.button>
             )}
@@ -317,7 +317,7 @@ export default function QuoteWizard() {
               <p className="text-[11px] font-semibold text-muted">{q.estimate}</p>
               <p className="truncate text-lg font-bold text-ink">{d.size ? `${price[0].toLocaleString()}–${price[1].toLocaleString()}` : "—"} <span className="text-xs font-bold text-muted">{t.common.aed}</span></p>
             </div>
-            <motion.button whileTap={{ scale: 0.95 }} onClick={next} className={cn("flex h-12 items-center justify-center gap-2 rounded-lg px-5 font-semibold text-white transition-colors lg:ms-auto lg:px-8", step === total - 1 ? "bg-[#1fa855] hover:bg-[#178f47]" : "bg-brand hover:bg-brand-hover")}>
+            <motion.button whileTap={{ scale: 0.95 }} onClick={next} className={cn("flex h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors lg:ms-auto lg:px-8", step === total - 1 ? "bg-[#1fa855] text-white hover:bg-[#178f47]" : "bg-brand text-brand-ink hover:bg-brand-hover")}>
               {step === total - 1 ? <><WhatsAppIcon className="size-5" />{q.submit}</> : <>{q.next}<ArrowRight className="size-5 rtl:rotate-180" /></>}
             </motion.button>
           </div>
@@ -326,11 +326,11 @@ export default function QuoteWizard() {
 
       {/* desktop summary */}
       <aside className="hidden lg:block">
-        <div className="sticky top-24 overflow-hidden rounded-xl bg-navy p-6 text-white">
+        <div className="sticky top-24 overflow-hidden rounded-[28px] bg-navy p-7 text-white shadow-lg">
           <p className="text-sm font-semibold text-white/60">{q.estimate}</p>
-          <motion.p key={price.join()} initial={{ opacity: 0.3, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mt-1 text-4xl font-bold tracking-tight">
+          <motion.p key={price.join()} initial={{ opacity: 0.3, y: 6 }} animate={{ opacity: 1, y: 0 }} className="font-display mt-1 text-4xl font-semibold tracking-tight">
             {d.size ? <>{price[0].toLocaleString()}<span className="text-white/40"> – </span>{price[1].toLocaleString()}</> : "—"}
-            <span className="ms-1.5 text-base text-white/60">{t.common.aed}</span>
+            <span className="ms-1.5 text-base text-brand">{t.common.aed}</span>
           </motion.p>
           <p className="mt-2 text-xs leading-relaxed text-white/55">{q.estimateNote}</p>
           <div className="mt-6 space-y-3 border-t border-white/10 pt-5 text-sm">

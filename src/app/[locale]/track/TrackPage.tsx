@@ -16,8 +16,8 @@ export default function TrackPage() {
     <>
       <PageHero title={t.track.title} subtitle={t.track.subtitle}>
         <form onSubmit={(e) => { e.preventDefault(); if (id.trim()) setShown(id.trim().toUpperCase()); }} className="mt-8 flex max-w-lg gap-2">
-          <input value={id} onChange={(e) => setId(e.target.value)} placeholder={t.track.placeholder} className="h-12 min-w-0 flex-1 rounded-lg border border-line bg-surface px-3.5 text-[16px] text-ink outline-none focus:border-navy dark:focus:border-white/40" />
-          <button className="flex h-12 items-center gap-2 rounded-lg bg-navy px-5 font-semibold text-white hover:bg-navy-2">
+          <input value={id} onChange={(e) => setId(e.target.value)} placeholder={t.track.placeholder} className="h-[52px] min-w-0 flex-1 rounded-full border border-white/15 bg-white/10 px-5 text-[16px] text-white outline-none placeholder:text-white/40 focus:border-brand" />
+          <button className="flex h-[52px] items-center gap-2 rounded-full bg-brand px-6 font-semibold text-brand-ink hover:bg-brand-hover">
             <Search className="size-4" /> {t.track.button}
           </button>
         </form>
@@ -25,7 +25,7 @@ export default function TrackPage() {
       <section className="container-x max-w-2xl py-12">
         <AnimatePresence mode="wait">
           {shown && (
-            <motion.div key={shown} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="rounded-xl border border-line bg-surface p-6">
+            <motion.div key={shown} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="rounded-[28px] border border-line bg-surface p-7 shadow-soft">
               <div className="flex items-center justify-between border-b border-line pb-4">
                 <span className="text-lg font-bold text-ink" dir="ltr">#{shown}</span>
                 <span className="rounded-md bg-brand/10 px-2.5 py-1 text-xs font-semibold text-brand">{t.track.statuses[current]}</span>

@@ -10,7 +10,7 @@ export default function AreasPage() {
   return (
     <>
       <PageHero title={t.areas.title} subtitle={t.areas.subtitle} />
-      <section className="py-12 lg:py-20">
+      <section className="py-16 lg:py-24">
         <div className="container-x grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
           <div>
             <h2 className="text-sm font-semibold text-ink">{t.areas.city}</h2>

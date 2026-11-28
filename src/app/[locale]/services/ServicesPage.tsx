@@ -15,32 +15,32 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero title={t.services.title} subtitle={t.services.subtitle} />
-      <section className="py-12 lg:py-20">
+      <section className="py-16 lg:py-24">
         <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-40px" }} className="container-x grid gap-4 md:grid-cols-2">
           {t.services.items.map((s) => {
             const Icon = serviceIcons[s.id];
             return (
-              <motion.article key={s.id} id={s.id} variants={item} className="flex flex-col rounded-xl border border-line bg-surface p-6 sm:p-8">
+              <motion.article key={s.id} id={s.id} variants={item} className="group flex flex-col rounded-[28px] border border-line bg-surface p-7 transition-all duration-500 hover:-translate-y-1 hover:border-brand/40 hover:shadow-soft sm:p-9">
                 <div className="flex items-start justify-between gap-4">
-                  <span className="grid size-12 place-items-center rounded-lg bg-navy/[0.06] text-navy dark:bg-white/10 dark:text-white">
+                  <span className="grid size-14 place-items-center rounded-2xl bg-brand/15 text-[#b9741a] transition-colors duration-500 group-hover:bg-brand group-hover:text-navy dark:text-brand">
                     <Icon className="size-6" strokeWidth={1.8} />
                   </span>
                   <span className="text-end text-[13px] text-muted">
                     {t.services.from}
-                    <b className="block text-lg font-bold text-ink tabular-nums">{s.price.toLocaleString()} {t.services.currency}</b>
+                    <b className="font-display block text-xl font-semibold text-ink tabular-nums">{s.price.toLocaleString()} {t.services.currency}</b>
                   </span>
                 </div>
-                <h2 className="mt-5 text-xl font-bold tracking-tight text-ink">{s.title}</h2>
+                <h2 className="font-display mt-6 text-[24px] font-semibold tracking-tight text-ink">{s.title}</h2>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">{s.desc}</p>
                 <ul className="mt-5 flex-1 space-y-2.5">
                   {s.points.map((p) => (
                     <li key={p} className="flex items-center gap-2.5 text-sm text-ink-soft">
-                      <Check className="size-4 shrink-0 text-teal" strokeWidth={2.6} />
+                      <span className="grid size-5 shrink-0 place-items-center rounded-full bg-teal/15 text-teal"><Check className="size-3" strokeWidth={3} /></span>
                       {p}
                     </li>
                   ))}
                 </ul>
-                <Link href={`${href("quote")}?type=${s.id}`} className="mt-7 inline-flex h-11 items-center justify-center gap-2 self-start rounded-lg border border-line px-5 text-sm font-semibold text-ink transition-colors hover:border-navy hover:bg-navy hover:text-white">
+                <Link href={`${href("quote")}?type=${s.id}`} className="mt-8 inline-flex h-11 items-center justify-center gap-2 self-start rounded-full bg-navy px-6 text-sm font-semibold text-white transition-colors group-hover:bg-brand group-hover:text-navy dark:bg-white dark:text-navy">
                   {t.services.book}
                   <ArrowRight className="size-4 rtl:rotate-180" />
                 </Link>

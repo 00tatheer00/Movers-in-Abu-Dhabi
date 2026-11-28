@@ -12,7 +12,7 @@ export default function ThemeToggle({ className = "" }: { className?: string }) 
     try { localStorage.setItem("theme", next ? "dark" : "light"); } catch {}
   };
   return (
-    <button onClick={toggle} aria-label="Toggle theme" className={`grid size-9 place-items-center rounded-lg text-ink-soft transition-colors hover:bg-bg-soft ${className}`}>
+    <button onClick={toggle} aria-label="Toggle theme" className={`grid size-10 place-items-center rounded-full transition-colors ${className}`}>
       {dark ? <Moon className="size-[18px]" /> : <Sun className="size-[18px]" />}
     </button>
   );
