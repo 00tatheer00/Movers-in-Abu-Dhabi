@@ -13,7 +13,7 @@ export function AreaChips({ zone, limit }: { zone: "city" | "uae"; limit?: numbe
   return (
     <div className="flex flex-wrap gap-2">
       {list.map((a, i) => (
-        <motion.div key={a.id} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.025, duration: 0.5 }}>
+        <motion.div key={a.id} initial={{ opacity: 0, y: 10 }} data-reveal whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.025, duration: 0.5 }}>
           <Link href={`${href("quote")}?to=${a.id}`} className="group inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-[14px] font-medium text-ink-soft transition-all hover:border-navy hover:bg-navy hover:text-white dark:hover:border-white dark:hover:bg-white dark:hover:text-navy">
             {a[locale]}
             {a.km && <span className="text-xs text-muted group-hover:text-white/60">· {a.km} km</span>}
@@ -79,13 +79,13 @@ export function MapCard() {
             strokeWidth="2"
             strokeDasharray="5 6"
             initial={{ pathLength: 0, opacity: 0 }}
-            whileInView={{ pathLength: 1, opacity: 1 }}
+            data-reveal whileInView={{ pathLength: 1, opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 1.6, delay: 0.2 + i * 0.25, ease: "easeInOut" }}
           />
         ))}
         {dots.map((d, i) => (
-          <motion.g key={d.l} initial={{ opacity: 0, scale: 0.5 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: 1 + i * 0.2 }} style={{ transformOrigin: `${d.x}px ${d.y}px` }}>
+          <motion.g key={d.l} initial={{ opacity: 0, scale: 0.5 }} data-reveal whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: 1 + i * 0.2 }} style={{ transformOrigin: `${d.x}px ${d.y}px` }}>
             <circle cx={d.x} cy={d.y} r="6" fill="#0b1a33" stroke="#fff" strokeWidth="2.5" />
             <rect x={d.x + 12} y={d.y - 14} width={d.l.length * 7.5 + 50} height="26" rx="13" fill="rgba(255,255,255,0.08)" />
             <text x={d.x + 24} y={d.y + 3.5} fill="#fff" fontSize="12.5" fontWeight="600">{d.l}</text>

@@ -108,6 +108,12 @@ html[dir="rtl"] .eyebrow { letter-spacing: 0; font-size: .875rem; }
   .grain::after { display: none; }
 }
 
+/* Touch devices: content is always visible — no fade-in-on-scroll, which reads as
+   blinking when you flick through the page. (Desktop keeps the reveal animations.) */
+@media (hover: none) and (pointer: coarse) {
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }

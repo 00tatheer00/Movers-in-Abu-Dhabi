@@ -16,11 +16,11 @@ export default function ServicesPage() {
     <>
       <PageHero title={t.services.title} subtitle={t.services.subtitle} />
       <section className="py-16 lg:py-24">
-        <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-40px" }} className="container-x grid gap-4 md:grid-cols-2">
+        <motion.div variants={stagger} initial="hidden" data-reveal whileInView="show" viewport={{ once: true, margin: "-40px" }} className="container-x grid gap-4 md:grid-cols-2">
           {t.services.items.map((s) => {
             const Icon = serviceIcons[s.id];
             return (
-              <motion.article key={s.id} id={s.id} variants={item} className="group flex flex-col rounded-[28px] border border-line bg-surface p-7 transition-all duration-500 hover:-translate-y-1 hover:border-brand/40 hover:shadow-soft sm:p-9">
+              <motion.article key={s.id} id={s.id} data-reveal variants={item} className="group flex flex-col rounded-[28px] border border-line bg-surface p-7 transition-all duration-500 hover:-translate-y-1 hover:border-brand/40 hover:shadow-soft sm:p-9">
                 <div className="flex items-start justify-between gap-4">
                   <span className="grid size-14 place-items-center rounded-2xl bg-brand/15 text-[#b9741a] transition-colors duration-500 group-hover:bg-brand group-hover:text-navy dark:text-brand">
                     <Icon className="size-6" strokeWidth={1.8} />

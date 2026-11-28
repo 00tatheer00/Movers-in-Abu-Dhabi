@@ -17,7 +17,7 @@ export default function Faq() {
           {t.faq.items.map((f, i) => {
             const isOpen = open === i;
             return (
-              <motion.div key={f.q} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05, duration: 0.6 }} className={cn("overflow-hidden rounded-[22px] border transition-colors duration-300", isOpen ? "border-navy bg-navy text-white dark:border-white/20" : "border-line bg-surface")}>
+              <motion.div key={f.q} initial={{ opacity: 0, y: 16 }} data-reveal whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05, duration: 0.6 }} className={cn("overflow-hidden rounded-[22px] border transition-colors duration-300", isOpen ? "border-navy bg-navy text-white dark:border-white/20" : "border-line bg-surface")}>
                 <button onClick={() => setOpen(isOpen ? null : i)} className="flex w-full items-center justify-between gap-6 px-6 py-5 text-start" aria-expanded={isOpen}>
                   <span className={cn("font-display text-[17px] font-medium", isOpen ? "text-white" : "text-ink")}>{f.q}</span>
                   <span className={cn("grid size-9 shrink-0 place-items-center rounded-full transition-all duration-300", isOpen ? "rotate-45 bg-brand text-navy" : "bg-bg-soft text-ink")}>

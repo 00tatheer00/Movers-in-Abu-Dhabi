@@ -29,7 +29,7 @@ export default function HowItWorks() {
             {t.how.steps.map((s, i) => {
               const Icon = icons[i];
               return (
-                <motion.li key={s.title} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.8, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] }} className="relative flex gap-6 lg:flex-col lg:items-center lg:text-center">
+                <motion.li key={s.title} initial={{ opacity: 0, y: 30 }} data-reveal whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.8, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] }} className="relative flex gap-6 lg:flex-col lg:items-center lg:text-center">
                   <span className="relative z-10 grid size-16 shrink-0 place-items-center rounded-full border border-line bg-surface text-navy shadow-soft dark:text-white">
                     <Icon className="size-6" strokeWidth={1.8} />
                     <span className="font-display absolute -end-1 -top-1 grid size-6 place-items-center rounded-full bg-brand text-[11px] font-bold text-navy">{i + 1}</span>

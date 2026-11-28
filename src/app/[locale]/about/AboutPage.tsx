@@ -20,9 +20,9 @@ export default function AboutPage() {
         </div>
         <div className="container-x mt-16 grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
           <Reveal><p className="eyebrow">{t.about.valuesTitle}</p></Reveal>
-          <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true }} className="grid gap-4 md:grid-cols-3">
+          <motion.div variants={stagger} initial="hidden" data-reveal whileInView="show" viewport={{ once: true }} className="grid gap-4 md:grid-cols-3">
             {t.about.values.map((v, i) => (
-              <motion.div key={v.title} variants={item} className="rounded-[24px] border border-line bg-surface p-7">
+              <motion.div key={v.title} data-reveal variants={item} className="rounded-[24px] border border-line bg-surface p-7">
                 <span className="font-display text-3xl font-semibold text-brand tabular-nums">0{i + 1}</span>
                 <h3 className="font-display mt-4 text-[19px] font-semibold text-ink">{v.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{v.desc}</p>
