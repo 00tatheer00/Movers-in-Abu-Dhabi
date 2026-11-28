@@ -4,9 +4,10 @@ import { ArrowLeft, ArrowRight, ArrowUpDown, CalendarDays, Check, ChevronDown, M
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useLocale } from "@/components/providers";
-import { site, waLink } from "@/config/site";
+import { waLink } from "@/config/site";
 import { areaById } from "@/lib/areas";
 import { estimate, submitLead } from "@/lib/pricing";
+import { formatDate, makeRef, quoteMessage } from "@/lib/whatsapp";
 import { cn } from "@/lib/cn";
 import { serviceIcons } from "@/components/home/serviceIcons";
 import { WhatsAppIcon } from "@/components/layout/FloatingWhatsApp";
@@ -51,6 +52,7 @@ export default function QuoteWizard() {
   const [sheet, setSheet] = useState<null | "from" | "to">(null);
   const [touched, setTouched] = useState(false);
   const [done, setDone] = useState(false);
+  const [ref, setRef] = useState("");
 
   useEffect(() => {
     const s = params.get("type");
@@ -76,26 +78,31 @@ export default function QuoteWizard() {
   const total = q.steps.length;
 
   const go = (n: number) => { setDir(n > step ? 1 : -1); setTouched(false); setStep(n); window.scrollTo({ top: 0, behavior: "smooth" }); };
-  const next = async () => {
+  const next = () => {
     if (!valid) { setTouched(true); return; }
     if (step < total - 1) return go(step + 1);
     const label = (list: { id: string; label: string }[], id: string) => list.find((x) => x.id === id)?.label ?? id;
-    const msg = [
-      locale === "ar" ? `مرحباً ${site.name.ar}، أريد عرض سعر:` : `Hi ${site.name.en}! I'd like a moving quote:`,
-      `• ${q.steps[0]}: ${label(q.types, d.type)}`,
-      `• ${q.steps[1]}: ${label(sizes, d.size)}`,
-      `• ${q.from}: ${areaById(d.from)?.[locale]}`,
-      `• ${q.to}: ${areaById(d.to)?.[locale]}`,
-      `• ${q.floorQ}: ${d.floor === "ground" ? q.floorGround : d.floor === "stairs" ? q.floorStairs : q.floorLift}`,
-      `• ${q.steps[3]}: ${d.flexible ? q.flexible : `${d.date} · ${label(q.slots, d.slot)}`}`,
-      d.extras.length ? `• ${q.steps[4]}: ${d.extras.map((e) => label(q.extras, e)).join(", ")}` : "",
-      `• ${q.estimate}: ${price[0]} – ${price[1]} ${t.common.aed}`,
-      `• ${q.name}: ${d.name}`,
-      `• ${q.phone}: ${d.phone}`,
-      d.notes ? `• ${d.notes}` : "",
-    ].filter(Boolean).join("\n");
-    await submitLead({ ...d, estimate: price, locale });
+    const id = makeRef();
+    const slot = q.slots.find((x) => x.id === d.slot);
+    const msg = quoteMessage({
+      ref: id,
+      locale,
+      name: d.name,
+      phone: d.phone,
+      type: label(q.types, d.type),
+      size: label(sizes, d.size),
+      access: d.floor === "ground" ? q.floorGround : d.floor === "stairs" ? q.floorStairs : q.floorLift,
+      from: areaById(d.from)?.[locale] ?? d.from,
+      to: areaById(d.to)?.[locale] ?? d.to,
+      when: d.flexible ? q.flexible : `${formatDate(d.date, locale)} · ${slot?.label ?? ""} (${slot?.hint ?? ""})`,
+      extras: d.extras.map((e) => label(q.extras, e)),
+      estimate: price,
+      notes: d.notes,
+    });
+    // open WhatsApp inside the click handler so mobile browsers don't block it
     window.open(waLink(msg), "_blank", "noopener,noreferrer");
+    void submitLead({ ref: id, ...d, estimate: price, locale });
+    setRef(id);
     setDone(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -108,8 +115,13 @@ export default function QuoteWizard() {
     return (
       <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} className="mx-auto max-w-lg rounded-[28px] border border-line bg-surface p-8 text-center shadow-lg">
         <span className="mx-auto grid size-16 place-items-center rounded-full bg-teal/12 text-teal"><Check className="size-8" strokeWidth={2.5} /></span>
-        <h2 className="mt-6 text-2xl font-bold text-ink">{q.successTitle}</h2>
+        <h2 className="font-display mt-6 text-2xl font-semibold text-ink">{q.successTitle}</h2>
         <p className="mt-2 text-muted">{q.successText}</p>
+        {ref && (
+          <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-line bg-bg px-4 py-1.5 text-sm text-muted">
+            {q.refLabel} <b className="font-display tracking-wider text-ink" dir="ltr">{ref}</b>
+          </p>
+        )}
         <p className="mt-6 text-sm text-muted">{q.estimate}</p>
         <p className="text-3xl font-bold tracking-tight text-ink tabular-nums">{price[0].toLocaleString()} – {price[1].toLocaleString()} <span className="text-base">{t.common.aed}</span></p>
         <button onClick={() => { setD(initial); setDone(false); go(0); }} className="mx-auto mt-8 flex items-center gap-2 rounded-lg border border-line px-5 py-3 text-sm font-semibold text-ink hover:border-ink/30">

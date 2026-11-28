@@ -7,6 +7,7 @@ import PageHero from "@/components/ui/PageHero";
 import Reveal from "@/components/ui/Reveal";
 import { WhatsAppIcon } from "@/components/layout/FloatingWhatsApp";
 import { submitLead } from "@/lib/pricing";
+import { contactMessage } from "@/lib/whatsapp";
 import Faq from "@/components/home/Faq";
 
 export default function ContactPage() {
@@ -19,12 +20,12 @@ export default function ContactPage() {
     { href: site.phoneHref, label: c.call, value: site.phone, Icon: Phone, ltr: true },
     { href: `mailto:${site.email}`, label: c.email, value: site.email, Icon: Mail },
   ];
-  const submit = async (e: React.FormEvent) => {
+  const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!f.name || !f.phone) return;
-    await submitLead({ kind: "contact", ...f, locale });
+    window.open(waLink(contactMessage({ locale, ...f })), "_blank", "noopener,noreferrer");
+    void submitLead({ kind: "contact", ...f, locale });
     setSent(true);
-    window.open(waLink(`${f.name} (${f.phone}):\n${f.message}`), "_blank", "noopener,noreferrer");
   };
   const input = "mt-1.5 h-12 w-full rounded-2xl border border-line bg-bg px-4 text-[16px] text-ink outline-none transition-colors focus:border-navy dark:focus:border-white/40";
 

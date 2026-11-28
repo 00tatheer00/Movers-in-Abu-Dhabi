@@ -11,7 +11,11 @@ export const site = {
   email: "hello@rahalmovers.ae",
   city: { en: "Abu Dhabi, UAE", ar: "أبوظبي، الإمارات" },
   hours: { en: "Open 7 days · 7am – 11pm", ar: "يومياً · ٧ص – ١١م" },
-  url: "https://rahalmovers.ae",
+  // Used for link previews. Set NEXT_PUBLIC_SITE_URL once the real domain is live;
+  // on Vercel it falls back to the production URL automatically.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://rahalmovers.ae"),
 };
 
 export const locales = ["en", "ar"] as const;

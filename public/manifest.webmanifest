@@ -1,9 +1,15 @@
 {
-  "name": "Rahal Movers Abu Dhabi",
+  "name": "Rahal Movers — Abu Dhabi",
   "short_name": "Rahal",
+  "description": "Apartment, villa and office movers in Abu Dhabi. Free quote in 60 seconds.",
   "start_url": "/en/",
   "display": "standalone",
   "background_color": "#0b1a33",
   "theme_color": "#0b1a33",
-  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
 }

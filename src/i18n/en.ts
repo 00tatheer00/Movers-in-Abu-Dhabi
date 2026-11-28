@@ -243,6 +243,7 @@ const en = {
     estimate: "Your estimate",
     estimateNote: "Final price is confirmed after a quick call or video survey.",
     submit: "Send on WhatsApp",
+    refLabel: "Reference",
     successTitle: "Quote request ready!",
     successText: "We’ve opened WhatsApp with your details. Hit send and we’ll confirm your price shortly.",
     again: "Start a new quote",

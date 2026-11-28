@@ -4,6 +4,7 @@ import { Inter, Outfit, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "../globals.css";
 import { locales, isLocale, site, type Locale } from "@/config/site";
 import { getDict } from "@/i18n";
+import { buildMeta } from "@/lib/meta";
 import { LocaleProvider } from "@/components/providers";
 import Header from "@/components/layout/Header";
 import BottomNav from "@/components/layout/BottomNav";
@@ -21,14 +22,16 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const t = getDict(locale as Locale);
   return {
-    metadataBase: new URL(site.url),
-    title: { default: t.meta.title, template: `%s · ${site.name[locale as Locale] ?? site.name.en}` },
-    description: t.meta.description,
-    alternates: { languages: { en: "/en/", ar: "/ar/" } },
-    openGraph: { title: t.meta.title, description: t.meta.description, type: "website", locale: locale === "ar" ? "ar_AE" : "en_AE" },
-    icons: { icon: "/icon.svg", apple: "/icon.svg" },
+    ...buildMeta(locale as Locale, { title: t.meta.title }),
+    applicationName: site.name[locale as Locale],
+    icons: {
+      icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/icon-192.png", sizes: "192x192", type: "image/png" }],
+      apple: "/apple-touch-icon.png",
+    },
     manifest: "/manifest.webmanifest",
     appleWebApp: { capable: true, title: site.shortName, statusBarStyle: "black-translucent" },
+    formatDetection: { telephone: true },
+    category: "Moving services",
   };
 }
 

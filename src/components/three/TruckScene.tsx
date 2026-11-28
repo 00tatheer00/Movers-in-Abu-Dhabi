@@ -45,20 +45,6 @@ function Wheel({ position }: { position: [number, number, number] }) {
   );
 }
 
-function Beam({ z }: { z: number }) {
-  const geo = useMemo(() => {
-    const g = new THREE.ConeGeometry(0.6, 2.2, 24, 1, true);
-    g.translate(0, -1.1, 0);
-    g.rotateZ(Math.PI / 2);
-    return g;
-  }, []);
-  return (
-    <mesh geometry={geo} position={[2.45, 0.86, z]} rotation={[0, 0, -0.08]}>
-      <meshBasicMaterial color="#ffd89a" transparent opacity={0.06} side={THREE.DoubleSide} depthWrite={false} blending={THREE.AdditiveBlending} />
-    </mesh>
-  );
-}
-
 function Truck() {
   const body = useRef<THREE.Group>(null);
   useFrame(({ clock }) => { if (body.current) body.current.position.y = Math.sin(clock.elapsedTime * 10) * 0.01; });
@@ -140,8 +126,6 @@ function Truck() {
             <meshStandardMaterial color={C.dark} />
           </mesh>
         ))}
-        <Beam z={0.62} />
-        <Beam z={-0.62} />
       </group>
       {[1.75, -0.9, -1.72].flatMap((x) => [0.72, -0.72].map((z) => <Wheel key={`${x}${z}`} position={[x, 0.4, z]} />))}
     </group>

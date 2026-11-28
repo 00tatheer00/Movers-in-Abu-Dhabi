@@ -18,7 +18,7 @@ export default function FloatingWhatsApp() {
   if (path?.includes("/quote")) return null;
   return (
     <motion.a
-      href={waLink(t.dir === "rtl" ? "مرحباً، أريد عرض سعر للنقل" : "Hi! I’d like a quote for my move.")}
+      href={waLink(t.dir === "rtl" ? "مرحباً 👋 أريد عرض سعر لنقل أغراضي في أبوظبي." : "Hi 👋 I’d like a quote for a move in Abu Dhabi.")}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t.nav.whatsapp}
