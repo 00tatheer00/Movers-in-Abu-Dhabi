@@ -21,7 +21,7 @@ export default function Pricing() {
 
   return (
     <section className="relative overflow-hidden bg-navy py-20 text-white lg:py-28">
-      <div className="pointer-events-none absolute -top-40 end-0 size-[520px] rounded-full bg-[#1c3763] opacity-60 blur-[120px]" />
+      <div className="pointer-events-none absolute -top-40 end-0 hidden size-[520px] lg:block rounded-full bg-[#1c3763] opacity-60 blur-[120px]" />
       <div className="container-x relative grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
         <div>
           <SectionHeading eyebrow={p.eyebrow} title={p.title} subtitle={p.subtitle} light />
@@ -32,7 +32,7 @@ export default function Pricing() {
           </Reveal>
         </div>
         <Reveal>
-          <div className="rounded-[28px] border border-white/10 bg-white/[0.04] p-2 backdrop-blur">
+          <div className="rounded-[28px] border border-white/10 bg-white/[0.04] p-2">
             <div className="relative grid grid-cols-3 rounded-[22px] bg-white/[0.05] p-1">
               {p.tabs.map((label, i) => (
                 <button key={label} onClick={() => setTab(i)} className={cn("relative z-10 h-11 rounded-[18px] text-sm font-semibold transition-colors", tab === i ? "text-navy" : "text-white/65 hover:text-white")}>

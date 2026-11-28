@@ -19,7 +19,7 @@ export default function BottomNav() {
   ];
   return (
     <nav className="fixed inset-x-0 bottom-0 z-50 px-3 pb-safe lg:hidden" aria-label="Main">
-      <div className="mx-auto flex max-w-md items-center justify-between rounded-[22px] border border-white/10 bg-navy/95 p-1.5 shadow-[0_20px_40px_-12px_rgba(11,26,51,0.55)] backdrop-blur-xl">
+      <div className="mx-auto flex max-w-md items-center justify-between rounded-[22px] border border-white/10 bg-navy p-1.5 shadow-[0_20px_40px_-12px_rgba(11,26,51,0.55)]">
         {items.map(({ p, label, Icon }) => {
           const active = p ? !!path?.startsWith(href(p)) : path === href("");
           return (

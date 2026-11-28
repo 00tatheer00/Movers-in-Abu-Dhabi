@@ -98,7 +98,7 @@ export function MapCard() {
         <circle cx={hub.x} cy={hub.y} r="4" fill="#0b1a33" />
         <text x={hub.x - 30} y={hub.y + 34} fill="#fff" fontSize="16" fontWeight="700">{ar ? "أبوظبي" : "Abu Dhabi"}</text>
       </svg>
-      <Link href={href("quote")} className="group absolute inset-x-5 bottom-5 flex items-center justify-between gap-3 rounded-2xl bg-white/95 p-4 text-navy backdrop-blur transition-colors hover:bg-white">
+      <Link href={href("quote")} className="group absolute inset-x-5 bottom-5 flex items-center justify-between gap-3 rounded-2xl bg-white p-4 text-navy transition-colors hover:bg-white">
         <span className="text-[14px] font-semibold">{t.areas.cta}</span>
         <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand transition-transform group-hover:rotate-45 rtl:-scale-x-100"><ArrowUpRight className="size-4" /></span>
       </Link>

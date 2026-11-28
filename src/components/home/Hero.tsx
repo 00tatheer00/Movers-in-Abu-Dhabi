@@ -1,7 +1,7 @@
 "use client";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, BadgeCheck, Clock3, ShieldCheck } from "lucide-react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocale } from "@/components/providers";
 import { waLink } from "@/config/site";
 import Button from "@/components/ui/Button";
@@ -18,8 +18,17 @@ export default function Hero() {
   const { t, href } = useLocale();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const skyY = useTransform(scrollYProgress, [0, 1], [0, 80]);
-  const truckY = useTransform(scrollYProgress, [0, 1], [0, -60]);
+  // parallax only on desktop — moving a WebGL canvas while scrolling flickers on phones
+  const [desktop, setDesktop] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px) and (pointer: fine)");
+    const on = () => setDesktop(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  const skyY = useTransform(scrollYProgress, [0, 1], [0, desktop ? 80 : 0]);
+  const truckY = useTransform(scrollYProgress, [0, 1], [0, desktop ? -60 : 0]);
 
   return (
     <>

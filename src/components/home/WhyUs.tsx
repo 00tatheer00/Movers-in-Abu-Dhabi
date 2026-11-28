@@ -14,7 +14,7 @@ export default function WhyUs() {
       <div className="container-x grid gap-6 lg:grid-cols-2">
         {/* standards checklist — dark card */}
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }} className="relative overflow-hidden rounded-[32px] bg-navy p-8 text-white sm:p-10">
-          <div className="pointer-events-none absolute -bottom-24 -end-24 size-72 rounded-full bg-brand/20 blur-[90px]" />
+          <div className="pointer-events-none absolute -bottom-24 -end-24 hidden size-72 lg:block rounded-full bg-brand/20 blur-[90px]" />
           <div className="relative">
             <SectionHeading eyebrow={t.standards.eyebrow} title={t.standards.title} subtitle={t.standards.subtitle} light />
             <motion.ul variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true }} className="mt-8 grid gap-3 sm:grid-cols-2">

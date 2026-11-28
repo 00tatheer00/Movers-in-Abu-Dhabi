@@ -11,7 +11,7 @@ const styles = {
   brand: "bg-brand text-brand-ink hover:bg-brand-hover shadow-[0_10px_30px_-10px_rgba(242,169,59,0.6)]",
   dark: "bg-navy text-white hover:bg-navy-2 dark:bg-white dark:text-navy",
   ghost: "border border-line bg-surface text-ink hover:border-ink/30",
-  light: "border border-white/20 bg-white/5 text-white backdrop-blur hover:bg-white/10",
+  light: "border border-white/20 bg-white/5 text-white hover:bg-white/10",
   wa: "bg-[#1fa855] text-white hover:bg-[#178f47]",
 };
 

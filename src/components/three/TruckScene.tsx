@@ -225,9 +225,9 @@ function Rig({ children }: { children: React.ReactNode }) {
   return <group ref={g}>{children}</group>;
 }
 
-export default function TruckScene() {
+export default function TruckScene({ active = true }: { active?: boolean }) {
   return (
-    <Canvas dpr={[1, 1.75]} camera={{ position: [7.6, 3.4, 9.2], fov: 30 }} gl={{ antialias: true, alpha: true, toneMapping: THREE.ACESFilmicToneMapping }} onCreated={({ camera }) => camera.lookAt(0, 1.0, 0)}>
+    <Canvas frameloop={active ? "always" : "never"} resize={{ scroll: false, debounce: { scroll: 0, resize: 150 } }} style={{ touchAction: "pan-y" }} dpr={typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches ? [1, 1.5] : [1, 1.75]} camera={{ position: [7.6, 3.4, 9.2], fov: 30 }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance", toneMapping: THREE.ACESFilmicToneMapping }} onCreated={({ camera }) => camera.lookAt(0, 1.0, 0)}>
       <hemisphereLight args={["#9db4e0", "#0b1a33", 0.9]} />
       <directionalLight position={[-5, 6, 4]} intensity={1.4} color="#cfdcff" />
       <directionalLight position={[6, 3, -3]} intensity={1.2} color="#f2a93b" />

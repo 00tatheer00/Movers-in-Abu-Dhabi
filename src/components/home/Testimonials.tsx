@@ -1,5 +1,5 @@
 "use client";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Quote, Star } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocale } from "@/components/providers";
@@ -15,7 +15,6 @@ export default function Testimonials() {
     const id = setInterval(() => setI((x) => (x + 1) % items.length), 6000);
     return () => clearInterval(id);
   }, [paused, items.length]);
-  const r = items[i];
   const go = (d: number) => setI((x) => (x + d + items.length) % items.length);
 
   return (
@@ -39,21 +38,31 @@ export default function Testimonials() {
             </div>
           </div>
         </div>
-        <div className="relative min-h-[320px] overflow-hidden rounded-[32px] border border-line bg-surface p-8 sm:p-12">
+        <div className="relative overflow-hidden rounded-[32px] border border-line bg-surface p-8 sm:p-12">
           <Quote className="absolute end-8 top-8 size-16 text-brand/20" />
-          <AnimatePresence mode="wait">
-            <motion.figure key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
-              <div className="flex gap-1 text-brand">{Array.from({ length: 5 }).map((_, k) => <Star key={k} className="size-4 fill-current" />)}</div>
-              <blockquote className="font-display mt-6 text-[22px] leading-[1.45] font-medium tracking-tight text-ink sm:text-[28px]">“{r.text}”</blockquote>
-              <figcaption className="mt-8 flex items-center gap-4">
-                <span className="font-display grid size-12 place-items-center rounded-full bg-navy text-lg font-semibold text-brand">{r.name[0]}</span>
-                <span>
-                  <span className="block font-semibold text-ink">{r.name}</span>
-                  <span className="block text-sm text-muted">{r.area}</span>
-                </span>
-              </figcaption>
-            </motion.figure>
-          </AnimatePresence>
+          {/* all reviews share one grid cell, so the card height never changes */}
+          <div className="grid">
+            {items.map((r, k) => (
+              <motion.figure
+                key={k}
+                aria-hidden={k !== i}
+                initial={false}
+                animate={{ opacity: k === i ? 1 : 0, y: k === i ? 0 : 12 }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                className={`[grid-area:1/1] ${k === i ? "" : "pointer-events-none"}`}
+              >
+                <div className="flex gap-1 text-brand">{Array.from({ length: 5 }).map((_, n) => <Star key={n} className="size-4 fill-current" />)}</div>
+                <blockquote className="font-display mt-6 text-[22px] leading-[1.45] font-medium tracking-tight text-ink sm:text-[28px]">“{r.text}”</blockquote>
+                <figcaption className="mt-8 flex items-center gap-4">
+                  <span className="font-display grid size-12 place-items-center rounded-full bg-navy text-lg font-semibold text-brand">{r.name[0]}</span>
+                  <span>
+                    <span className="block font-semibold text-ink">{r.name}</span>
+                    <span className="block text-sm text-muted">{r.area}</span>
+                  </span>
+                </figcaption>
+              </motion.figure>
+            ))}
+          </div>
         </div>
       </div>
     </section>

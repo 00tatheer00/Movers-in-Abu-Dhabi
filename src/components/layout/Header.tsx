@@ -28,7 +28,7 @@ export default function Header() {
   ];
 
   return (
-    <header className={cn("fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-[background-color,box-shadow,border-color] duration-500", solid ? "border-b border-white/10 bg-navy/90 shadow-[0_10px_30px_-15px_rgba(0,0,0,0.5)] backdrop-blur-xl" : "border-b border-transparent bg-transparent")}>
+    <header className={cn("fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-navy pt-[env(safe-area-inset-top)] lg:transition-[background-color,box-shadow,border-color] lg:duration-500", solid ? "lg:bg-navy/90 lg:shadow-[0_10px_30px_-15px_rgba(0,0,0,0.5)] lg:backdrop-blur-xl" : "lg:border-transparent lg:bg-transparent")}>
       <div className="container-x flex h-16 items-center justify-between gap-4 lg:h-20">
         <Logo light />
         <nav className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1 backdrop-blur lg:flex">
