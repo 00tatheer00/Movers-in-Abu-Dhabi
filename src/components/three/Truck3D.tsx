@@ -6,7 +6,7 @@ const Scene = dynamic(() => import("./TruckScene"), {
   ssr: false,
   loading: () => (
     <div className="grid size-full place-items-center">
-      <LogoMark className="size-14 animate-float opacity-80" />
+      <LogoMark className="size-10 opacity-40" />
     </div>
   ),
 });

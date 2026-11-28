@@ -10,14 +10,16 @@ export default function AreasPage() {
   return (
     <>
       <PageHero title={t.areas.title} subtitle={t.areas.subtitle} />
-      <section className="mx-auto grid max-w-7xl gap-10 px-4 py-10 lg:grid-cols-2 lg:px-8 lg:py-16">
-        <div>
-          <Reveal><h2 className="text-xl font-extrabold text-ink">{t.areas.city}</h2></Reveal>
-          <div className="mt-4"><AreaChips zone="city" /></div>
-          <Reveal><h2 className="mt-10 text-xl font-extrabold text-ink">{t.areas.uae}</h2></Reveal>
-          <div className="mt-4"><AreaChips zone="uae" /></div>
+      <section className="py-12 lg:py-20">
+        <div className="container-x grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+          <div>
+            <h2 className="text-sm font-semibold text-ink">{t.areas.city}</h2>
+            <div className="mt-2"><AreaChips zone="city" /></div>
+            <h2 className="mt-10 text-sm font-semibold text-ink">{t.areas.uae}</h2>
+            <div className="mt-2"><AreaChips zone="uae" /></div>
+          </div>
+          <Reveal><MapCard /><p className="mt-4 text-sm text-muted">{t.areas.cta}</p></Reveal>
         </div>
-        <MapCard />
       </section>
       <CtaBand />
     </>

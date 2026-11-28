@@ -1,6 +1,8 @@
 import Hero from "@/components/home/Hero";
-import Stats, { Marquee } from "@/components/home/Stats";
+import TrustBar from "@/components/home/TrustBar";
 import Services from "@/components/home/Services";
+import Fleet from "@/components/home/Fleet";
+import Pricing from "@/components/home/Pricing";
 import HowItWorks from "@/components/home/HowItWorks";
 import WhyUs from "@/components/home/WhyUs";
 import AreasPreview from "@/components/home/AreasPreview";
@@ -12,9 +14,10 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Stats />
-      <Marquee />
+      <TrustBar />
       <Services />
+      <Fleet />
+      <Pricing />
       <HowItWorks />
       <WhyUs />
       <AreasPreview />

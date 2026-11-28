@@ -1,23 +1,24 @@
 "use client";
-import { motion } from "framer-motion";
+import Link from "next/link";
+import { ChevronRight } from "lucide-react";
+import { useLocale } from "@/components/providers";
+import Reveal from "./Reveal";
 
 export default function PageHero({ title, subtitle, children }: { title: string; subtitle?: string; children?: React.ReactNode }) {
+  const { t, href } = useLocale();
   return (
-    <section className="px-3 pt-1 lg:px-8 lg:pt-2">
-      <div className="bg-navy-gradient relative mx-auto max-w-7xl overflow-hidden rounded-[32px] px-6 py-10 sm:px-10 lg:rounded-[44px] lg:px-14 lg:py-16">
-        <div className="pointer-events-none absolute -bottom-32 -end-10 h-72 w-96 rounded-full bg-[#ff7a2f]/35 blur-[100px]" />
-        <div className="grid-dots pointer-events-none absolute inset-0 opacity-30 [--line:rgba(255,255,255,0.1)]" />
-        <div className="relative max-w-2xl">
-          <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="text-[32px] leading-[1.1] font-extrabold tracking-tight text-white sm:text-5xl">
-            {title}
-          </motion.h1>
-          {subtitle && (
-            <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }} className="mt-3 text-[15px] leading-relaxed text-white/70 sm:text-lg">
-              {subtitle}
-            </motion.p>
-          )}
+    <section className="border-b border-line bg-surface">
+      <div className="container-x py-10 lg:py-16">
+        <Reveal className="max-w-3xl">
+          <nav className="flex items-center gap-1.5 text-sm text-muted" aria-label="Breadcrumb">
+            <Link href={href()} className="hover:text-ink">{t.nav.home}</Link>
+            <ChevronRight className="size-3.5 rtl:rotate-180" />
+            <span className="text-ink">{title.split(/[,.،]/)[0]}</span>
+          </nav>
+          <h1 className="mt-4 text-[32px] leading-[1.1] font-bold tracking-[-0.025em] text-ink sm:text-5xl">{title}</h1>
+          {subtitle && <p className="mt-4 text-[16px] leading-relaxed text-muted sm:text-lg">{subtitle}</p>}
           {children}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

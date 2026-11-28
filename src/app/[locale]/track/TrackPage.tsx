@@ -1,6 +1,6 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, Search, Truck } from "lucide-react";
+import { Check, Search } from "lucide-react";
 import { useState } from "react";
 import { useLocale } from "@/components/providers";
 import PageHero from "@/components/ui/PageHero";
@@ -15,35 +15,33 @@ export default function TrackPage() {
   return (
     <>
       <PageHero title={t.track.title} subtitle={t.track.subtitle}>
-        <form onSubmit={(e) => { e.preventDefault(); if (id.trim()) setShown(id.trim().toUpperCase()); }} className="mt-6 flex gap-2 rounded-full bg-white/10 p-1.5 ring-1 ring-white/15 backdrop-blur">
-          <input value={id} onChange={(e) => setId(e.target.value)} placeholder={t.track.placeholder} className="min-w-0 flex-1 bg-transparent px-4 text-[16px] font-semibold text-white outline-none placeholder:text-white/45" />
-          <motion.button whileTap={{ scale: 0.94 }} className="bg-brand-gradient flex h-12 items-center gap-2 rounded-full px-5 font-bold text-white">
+        <form onSubmit={(e) => { e.preventDefault(); if (id.trim()) setShown(id.trim().toUpperCase()); }} className="mt-8 flex max-w-lg gap-2">
+          <input value={id} onChange={(e) => setId(e.target.value)} placeholder={t.track.placeholder} className="h-12 min-w-0 flex-1 rounded-lg border border-line bg-surface px-3.5 text-[16px] text-ink outline-none focus:border-navy dark:focus:border-white/40" />
+          <button className="flex h-12 items-center gap-2 rounded-lg bg-navy px-5 font-semibold text-white hover:bg-navy-2">
             <Search className="size-4" /> {t.track.button}
-          </motion.button>
+          </button>
         </form>
       </PageHero>
-      <section className="mx-auto max-w-2xl px-4 py-10">
+      <section className="container-x max-w-2xl py-12">
         <AnimatePresence mode="wait">
           {shown && (
-            <motion.div key={shown} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="rounded-[30px] border border-line bg-surface p-6 shadow-soft">
-              <div className="flex items-center justify-between">
-                <span className="text-lg font-extrabold text-ink" dir="ltr">#{shown}</span>
-                <span className="rounded-full bg-brand/10 px-3 py-1 text-xs font-bold text-brand">{t.track.statuses[current]}</span>
+            <motion.div key={shown} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="rounded-xl border border-line bg-surface p-6">
+              <div className="flex items-center justify-between border-b border-line pb-4">
+                <span className="text-lg font-bold text-ink" dir="ltr">#{shown}</span>
+                <span className="rounded-md bg-brand/10 px-2.5 py-1 text-xs font-semibold text-brand">{t.track.statuses[current]}</span>
               </div>
-              <p className="mt-1 text-xs text-muted">{t.track.demo}</p>
-              <ol className="relative mt-6 space-y-6">
-                <span className="absolute start-[19px] top-2 bottom-2 w-0.5 bg-line" />
-                <motion.span className="bg-brand-gradient absolute start-[19px] top-2 w-0.5 origin-top" initial={{ height: 0 }} animate={{ height: `${(current / (t.track.statuses.length - 1)) * 92}%` }} transition={{ duration: 1.2, ease: "easeInOut" }} />
+              <ol className="mt-6 space-y-0">
                 {t.track.statuses.map((s, i) => (
-                  <motion.li key={s} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 + i * 0.15 }} className="relative flex items-center gap-4">
-                    <span className={cn("relative z-10 grid size-10 place-items-center rounded-full ring-4 ring-surface", i < current ? "bg-teal text-white" : i === current ? "bg-brand-gradient text-white" : "bg-bg-soft text-muted")}>
-                      {i < current ? <Check className="size-4" strokeWidth={3} /> : i === current ? <Truck className="size-4" /> : <span className="size-2 rounded-full bg-current" />}
-                      {i === current && <span className="absolute inset-0 animate-ping rounded-full bg-brand/40" />}
+                  <li key={s} className="relative flex gap-4 pb-6 last:pb-0">
+                    {i < t.track.statuses.length - 1 && <span className={cn("absolute start-[11px] top-6 bottom-0 w-px", i < current ? "bg-teal" : "bg-line")} />}
+                    <span className={cn("relative z-10 grid size-6 shrink-0 place-items-center rounded-full border-2", i < current ? "border-teal bg-teal text-white" : i === current ? "border-brand bg-surface" : "border-line bg-surface")}>
+                      {i < current ? <Check className="size-3" strokeWidth={3} /> : i === current ? <span className="size-2 rounded-full bg-brand" /> : null}
                     </span>
-                    <span className={cn("font-semibold", i <= current ? "text-ink" : "text-muted")}>{s}</span>
-                  </motion.li>
+                    <span className={cn("text-[15px]", i <= current ? "font-semibold text-ink" : "text-muted")}>{s}</span>
+                  </li>
                 ))}
               </ol>
+              <p className="mt-6 border-t border-line pt-4 text-xs text-muted">{t.track.demo}</p>
             </motion.div>
           )}
         </AnimatePresence>

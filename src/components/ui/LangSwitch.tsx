@@ -1,17 +1,17 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Languages } from "lucide-react";
+import { Globe } from "lucide-react";
 import { useLocale } from "@/components/providers";
 
-export default function LangSwitch() {
+export default function LangSwitch({ className = "" }: { className?: string }) {
   const { locale, t } = useLocale();
   const path = usePathname() || `/${locale}/`;
   const other = locale === "en" ? "ar" : "en";
   const target = path.replace(/^\/(en|ar)(?=\/|$)/, `/${other}`) || `/${other}/`;
   return (
-    <Link href={target} className="flex h-10 items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-sm font-bold text-ink transition active:scale-95 hover:border-brand/40">
-      <Languages className="size-4 text-brand" />
+    <Link href={target} hrefLang={other} className={`flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-semibold transition-colors ${className}`}>
+      <Globe className="size-4" />
       {t.switchTo}
     </Link>
   );

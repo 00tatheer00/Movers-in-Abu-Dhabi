@@ -34,15 +34,15 @@ export default function AreaSheet({ open, title, value, onClose, onPick }: { ope
             dragConstraints={{ top: 0, bottom: 0 }}
             dragElastic={{ top: 0, bottom: 0.6 }}
             onDragEnd={(_, i) => { if (i.offset.y > 120 || i.velocity.y > 600) onClose(); }}
-            className="relative flex max-h-[85dvh] w-full max-w-lg flex-col rounded-t-[32px] bg-surface pb-safe shadow-2xl sm:rounded-[32px]"
+            className="relative flex max-h-[85dvh] w-full max-w-lg flex-col rounded-t-2xl bg-surface pb-safe shadow-2xl sm:rounded-xl"
           >
             <div className="mx-auto mt-3 h-1.5 w-12 rounded-full bg-line sm:hidden" />
             <div className="flex items-center justify-between px-5 pt-3 pb-3">
-              <h3 className="text-lg font-extrabold text-ink">{title}</h3>
-              <button onClick={onClose} className="grid size-9 place-items-center rounded-full bg-bg-soft text-ink active:scale-90" aria-label="Close"><X className="size-4" /></button>
+              <h3 className="text-lg font-bold text-ink">{title}</h3>
+              <button onClick={onClose} className="grid size-9 place-items-center rounded-lg bg-bg-soft text-ink" aria-label="Close"><X className="size-4" /></button>
             </div>
             <div className="px-5">
-              <label className="flex h-12 items-center gap-2 rounded-2xl border border-line bg-bg px-4 focus-within:border-brand">
+              <label className="flex h-12 items-center gap-2 rounded-lg border border-line bg-bg px-3.5 focus-within:border-navy">
                 <Search className="size-4 text-muted" />
                 <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t.quote.choose} className="w-full bg-transparent text-[16px] text-ink outline-none placeholder:text-muted" />
               </label>
@@ -57,15 +57,15 @@ export default function AreaSheet({ open, title, value, onClose, onPick }: { ope
                     {items.map((a) => {
                       const sel = a.id === value;
                       return (
-                        <button key={a.id} onClick={() => { onPick(a.id); onClose(); }} className={cn("flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-start transition active:scale-[0.98]", sel ? "bg-brand/10" : "hover:bg-bg-soft")}>
-                          <span className={cn("grid size-9 place-items-center rounded-xl", zone === "city" ? "bg-brand/10 text-brand" : "bg-teal/10 text-teal")}>
+                        <button key={a.id} onClick={() => { onPick(a.id); onClose(); }} className={cn("flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-start transition-colors", sel ? "bg-navy/[0.06] dark:bg-white/10" : "hover:bg-bg-soft")}>
+                          <span className={cn("grid size-9 place-items-center rounded-lg", zone === "city" ? "bg-brand/10 text-brand" : "bg-teal/10 text-teal")}>
                             {zone === "city" ? <MapPin className="size-4" /> : <Navigation className="size-4" />}
                           </span>
                           <span className="flex-1">
                             <span className="block text-[15px] font-semibold text-ink">{a[locale]}</span>
                             {a.km && <span className="text-xs text-muted">~{a.km} km</span>}
                           </span>
-                          {sel && <Check className="size-5 text-brand" />}
+                          {sel && <Check className="size-5 text-navy dark:text-white" />}
                         </button>
                       );
                     })}

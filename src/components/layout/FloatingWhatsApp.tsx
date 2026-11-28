@@ -22,14 +22,12 @@ export default function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t.nav.whatsapp}
-      initial={{ scale: 0, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
-      transition={{ delay: 1.2, type: "spring", stiffness: 260, damping: 18 }}
-      whileTap={{ scale: 0.9 }}
-      className="fixed end-4 bottom-[104px] z-40 grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_14px_30px_-8px_rgba(37,211,102,0.75)] lg:end-8 lg:bottom-8 lg:size-16"
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.8, duration: 0.4 }}
+      className="fixed end-4 bottom-[84px] z-40 grid size-12 place-items-center rounded-full bg-[#1fa855] text-white shadow-[0_6px_20px_-6px_rgba(0,0,0,0.35)] transition-colors hover:bg-[#178f47] lg:end-6 lg:bottom-6 lg:size-14"
     >
-      <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-30 [animation-duration:2.4s]" />
-      <WhatsAppIcon className="relative size-7" />
+      <WhatsAppIcon className="size-6" />
     </motion.a>
   );
 }

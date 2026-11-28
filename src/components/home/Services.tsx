@@ -1,31 +1,28 @@
 "use client";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useLocale } from "@/components/providers";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { stagger, item } from "@/components/ui/Reveal";
-import { serviceIcons, serviceTints } from "./serviceIcons";
+import { serviceIcons } from "./serviceIcons";
 
 export function ServiceCard({ s, className = "" }: { s: { id: string; title: string; desc: string; price: number }; className?: string }) {
   const { t, href } = useLocale();
   const Icon = serviceIcons[s.id];
   return (
-    <motion.div variants={item} whileTap={{ scale: 0.97 }} className={className}>
-      <Link href={`${href("quote")}?type=${s.id}`} className="group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-line bg-surface p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-brand/30 sm:p-6">
-        <div className={`pointer-events-none absolute -end-10 -top-10 size-32 rounded-full bg-gradient-to-br ${serviceTints[s.id]} opacity-10 blur-2xl transition-opacity group-hover:opacity-25`} />
-        <span className={`grid size-12 place-items-center rounded-2xl bg-gradient-to-br ${serviceTints[s.id]} text-white shadow-lg`}>
-          <Icon className="size-6" />
+    <motion.div variants={item} className={className}>
+      <Link href={`${href("quote")}?type=${s.id}`} className="group flex h-full flex-col rounded-xl border border-line bg-surface p-6 transition-[border-color,box-shadow] hover:border-ink/20 hover:shadow-soft">
+        <span className="grid size-11 place-items-center rounded-lg bg-navy/[0.06] text-navy dark:bg-white/10 dark:text-white">
+          <Icon className="size-[22px]" strokeWidth={1.8} />
         </span>
-        <h3 className="mt-5 text-lg font-bold text-ink">{s.title}</h3>
+        <h3 className="mt-5 text-[17px] font-semibold text-ink">{s.title}</h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{s.desc}</p>
-        <div className="mt-5 flex items-center justify-between">
-          <span className="text-xs text-muted">
-            {t.services.from} <b className="text-base font-extrabold text-ink">{s.price.toLocaleString()}</b> {t.services.currency}
+        <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
+          <span className="text-[13px] text-muted">
+            {t.services.from} <b className="font-semibold text-ink tabular-nums">{s.price.toLocaleString()} {t.services.currency}</b>
           </span>
-          <span className="grid size-9 place-items-center rounded-full bg-bg-soft text-ink transition-colors group-hover:bg-brand group-hover:text-white">
-            <ArrowUpRight className="size-4 rtl:-scale-x-100" />
-          </span>
+          <ArrowRight className="size-4 text-muted transition-transform group-hover:translate-x-1 group-hover:text-brand rtl:rotate-180 rtl:group-hover:-translate-x-1" />
         </div>
       </Link>
     </motion.div>
@@ -36,26 +33,17 @@ export default function Services() {
   const { t, href } = useLocale();
   return (
     <section className="py-16 lg:py-24">
-      <div className="mx-auto max-w-7xl px-4 lg:px-8">
-        <div className="flex items-end justify-between gap-6">
+      <div className="container-x">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading eyebrow={t.services.eyebrow} title={t.services.title} subtitle={t.services.subtitle} />
-          <Link href={href("services")} className="hidden shrink-0 rounded-full border border-line bg-surface px-5 py-2.5 text-sm font-bold text-ink hover:border-brand/40 sm:inline-flex">
-            {t.services.viewAll}
+          <Link href={href("services")} className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-ink hover:text-brand">
+            {t.services.viewAll} <ArrowRight className="size-4 rtl:rotate-180" />
           </Link>
         </div>
+        <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-40px" }} className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+          {t.services.items.map((s) => <ServiceCard key={s.id} s={s} />)}
+        </motion.div>
       </div>
-      {/* swipeable on mobile, grid on desktop */}
-      <motion.div
-        variants={stagger}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, margin: "-40px" }}
-        className="no-scrollbar mx-auto mt-8 flex max-w-7xl snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-4 sm:grid sm:grid-cols-2 sm:overflow-visible lg:grid-cols-4 lg:gap-5 lg:px-8"
-      >
-        {t.services.items.map((s) => (
-          <ServiceCard key={s.id} s={s} className="w-[78%] shrink-0 snap-start sm:w-auto" />
-        ))}
-      </motion.div>
     </section>
   );
 }
